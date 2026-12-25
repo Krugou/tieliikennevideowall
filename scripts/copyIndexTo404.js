@@ -1,7 +1,8 @@
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const distDir = path.resolve(__dirname, "..", "dist");
+const distDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");
 const indexFile = path.join(distDir, "index.html");
 const fallbackFile = path.join(distDir, "404.html");
 

@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
@@ -14,7 +14,7 @@ const localStorageMock = {
   removeItem: vi.fn(),
   clear: vi.fn(),
 };
-globalThis.localStorage = localStorageMock as any;
+vi.stubGlobal("localStorage", localStorageMock);
 
 // Mock IntersectionObserver
 globalThis.IntersectionObserver = class IntersectionObserver {

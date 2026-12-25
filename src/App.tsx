@@ -125,6 +125,7 @@ const App: React.FC = () => {
     }
   };
 
+  const loadRef = useRef<() => void>(() => {});
   const load = useCallback(async () => {
     clearAbort();
     const abort = new AbortController();
@@ -154,7 +155,7 @@ const App: React.FC = () => {
         setRetryAt(Date.now() + backoffMs);
         // schedule retry
         setTimeout(() => {
-          if (!abort.signal.aborted) load();
+          if (!abort.signal.aborted) loadRef.current();
         }, backoffMs);
       } else if ((err as DOMException)?.name === "AbortError") {
         // ignore user-initiated abort
@@ -166,6 +167,9 @@ const App: React.FC = () => {
       setLoading(false);
     }
   }, [selectedCities, refreshTick]);
+  useEffect(() => {
+    loadRef.current = load;
+  }, [load]);
 
   // keep URL in sync
   useEffect(() => {
@@ -229,7 +233,7 @@ const App: React.FC = () => {
   const locale = getLocale(i18n.language);
 
   // time display for header
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
@@ -418,7 +422,7 @@ const App: React.FC = () => {
           <div className="font-medium text-xs sm:text-sm">
             {t("rateLimit.banner", {
               time: retryAt
-                ? formatMs(Math.max(0, retryAt - Date.now()))
+                ? formatMs(Math.max(0, retryAt - now))
                 : "...",
             })}
           </div>

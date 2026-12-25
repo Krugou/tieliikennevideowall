@@ -26,7 +26,7 @@ describe("CitySelector", () => {
   it("highlights selected cities", () => {
     renderComponent(["helsinki"]);
 
-    const helsinkiButton = screen.getByText("Helsinki");
+    const helsinkiButton = screen.getByRole("button", { name: /^helsinki$/i });
     expect(helsinkiButton).toHaveAttribute("aria-pressed", "true");
   });
 
